@@ -190,7 +190,7 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
 .act b { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--gold); margin-bottom: 4px; }
 
 /* ---------- 9 encerramento ---------- */
-.cols3 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
 .list { display: flex; flex-direction: column; gap: 14px; }
 .li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; font-size: 19px; line-height: 1.45; }
 .li .n { font-family: var(--mono); color: var(--gold); font-size: 17px; padding-top: 2px; }
@@ -286,37 +286,14 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
       <div class="q in" style="--d:3">
         <span class="eyebrow">Pergunta de pesquisa</span>
         <p>As anomalias da inspeção, somadas ao histórico de falhas, indicam com até 90 dias de antecedência os trechos de 1 km que vão falhar, melhor que o critério atual?</p>
+        <span class="small" style="font-size:15px">Lacuna: a literatura prevê falhas com sensores; não achei teste de notas de inspeção contra o critério em uso.</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3 LITERATURA -->
-<section class="slide" id="s3" data-title="Revisão bibliográfica">
-  <div class="head in">
-    <p class="eyebrow">01 / Motivação · o que a literatura já mostrou</p>
-    <h2>Da literatura às <em>decisões do estudo</em></h2>
-  </div>
-  <div class="row" style="gap:36px;flex:1;min-height:0">
-    <div class="studies in" style="--d:1" id="studies" role="tablist" aria-label="Estudos"></div>
-    <div class="litpanel in" style="--d:2">
-      <div class="flow3">
-        <div class="card"><span class="lab">O que o estudo mostrou</span><p id="litShow"></p></div>
-        <div class="arrow" aria-hidden="true">→</div>
-        <div class="card" style="border-color:var(--gold)"><span class="lab g">O que adotamos</span><p id="litUse"></p></div>
-      </div>
-      <p class="limit" id="litLim"></p>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <span class="note">Onde cada referência entra no método</span>
-        <div class="method" id="methodChips"></div>
-      </div>
-      <div class="gap"><b>LACUNA</b>No conjunto examinado, não se encontrou avaliação temporal de notas administrativas de inspeção como preditoras de falhas oficiais de via, comparada ao critério em uso.</div>
     </div>
   </div>
 </section>
 
 <!-- 4 DADOS -->
-<section class="slide" id="s4" data-title="Dados">
+<section class="slide" id="s3" data-title="Dados">
   <div class="head in">
     <p class="eyebrow">02 / Dados e processamento</p>
     <h2>Cinco bases internas, <em>um painel</em> trecho × mês</h2>
@@ -339,18 +316,14 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
     <div class="stats">
       <div class="stat"><span>Meses no painel</span><b>44</b></div>
       <div class="stat"><span>Com falha nos 90 dias seguintes</span><b style="color:var(--risk)">6,3%</b></div>
-      <div class="stat"><span>Variáveis de histórico de falhas</span><b>6</b></div>
-      <div class="stat"><span>Variáveis de anomalias de inspeção</span><b>22</b></div>
-      <div class="stat"><span>Contexto (mês e ramal)</span><b>28</b></div>
-      <div class="stat"><span>Tráfego (análise adicional)</span><b style="color:var(--gold)">1</b></div>
-      <p class="small" style="font-size:16px;line-height:1.5;border-left:3px solid var(--gold);padding-left:12px"><b>Pré-processamento:</b> remove km inválido, datas fora do período, causas externas e duplicidades, com balanço automático das exclusões; as 56 variáveis usam só dados anteriores ao mês t.</p>
-      <p class="note" style="line-height:1.6">Dados confidenciais de uma ferrovia de carga brasileira. Só resultados agregados são publicados.</p>
+      <div class="stat"><span>Variáveis: histórico · inspeção · contexto</span><b>56</b></div>
+      <p class="small" style="font-size:17px;line-height:1.5;border-left:3px solid var(--gold);padding-left:12px"><b>Limpeza:</b> km inválido, causas externas e duplicidades saem; as variáveis usam só dados antes do mês t.</p>
     </div>
   </div>
 </section>
 
 <!-- 5 DESENHO -->
-<section class="slide" id="s5" data-title="Desenho do estudo">
+<section class="slide" id="s4" data-title="Desenho do estudo">
   <div class="head in">
     <p class="eyebrow">03 / Metodologia</p>
     <h2>Como testar o modelo <em>sem olhar o futuro</em>?</h2>
@@ -369,7 +342,7 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
 </section>
 
 <!-- 6 RESULTADO -->
-<section class="slide" id="s6" data-title="Resultado principal">
+<section class="slide" id="s5" data-title="Resultado principal">
   <div class="head in">
     <p class="eyebrow">04 / Resultados <span>· teste jan/2025 a ago/2026 · 826 falhas</span></p>
     <h2>Quantas falhas cabem em <em id="capTitle">10%</em> da malha?</h2>
@@ -384,7 +357,7 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
       <div class="hbars in" style="--d:2" id="hbars"></div>
       <div class="delta in" style="--d:3">
         <span class="big" id="deltaBig">+14,0</span>
-        <p class="small" style="font-size:18px;max-width:46ch">p.p. de falhas capturadas pelo modelo a mais que o critério atual. Em 10%: IC 98,3% de 8,7 a 20,3 p.p., cerca de 120 falhas a mais no teste.</p>
+        <p class="small" style="font-size:18px;max-width:46ch">p.p. a mais que o critério atual em 10% da malha: cerca de 120 falhas a mais no teste (IC 98,3%: 8,7 a 20,3).</p>
       </div>
       <p class="in small" style="--d:4;font-size:18px;border-left:3px solid var(--gold);padding-left:14px">Com a tonelagem (análise adicional): <b style="color:var(--gold)">57,2%</b> em 10%, IC 95% de 49,7 a 64,0.</p>
     </div>
@@ -397,7 +370,7 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
 </section>
 
 <!-- 7 LEITURA -->
-<section class="slide" id="s7" data-title="De onde vem o ganho">
+<section class="slide" id="s6" data-title="De onde vem o ganho">
   <div class="head in">
     <p class="eyebrow">05 / Discussão e interpretação</p>
     <h2>De onde vem o <em>ganho</em>?</h2>
@@ -405,16 +378,16 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
   <div class="row" style="flex:1;align-items:center;gap:48px">
     <svg id="wf" class="in" style="--d:1" width="900" height="520" viewBox="0 0 900 520" aria-label="Cascata da captura em 10% dos trechos: ordem aleatória 10%, critério atual 41,1%, mais o histórico de falhas 52,4%, mais as anomalias de inspeção 55,5%, mais a tonelagem 57,2%"></svg>
     <div class="side">
-      <div class="card in" style="--d:2"><h3>O histórico faz a maior parte</h3><p>Somar as falhas do trecho e dos vizinhos já leva a <b>52,4%</b>. O modelo acrescenta <b>3,2 p.p.</b>, com intervalo de −0,3 a 6,5: ganho pequeno e incerto.</p></div>
-      <div class="card in" style="--d:3"><h3>A inspeção ajuda nas falhas de material</h3><p>Nelas, o modelo completo captura <b>64,9%</b>, contra 57,5% da regra de histórico e 41,2% do critério atual.</p></div>
-      <div class="card in" style="--d:4"><h3>A tonelagem não explica as notas</h3><p>Com o tráfego controlado, as anomalias somam <b>+5,0 p.p.</b> (1,8 a 8,3), mais que sem ele (+3,8). O sinal não é só esforço de inspeção.</p></div>
-      <div class="card in" style="--d:5"><h3>O resultado se repete</h3><p>2025: <b>55,6%</b> · 2026: <b>55,4%</b> · sementes: 55,4 a 55,8%.</p></div>
+      <div class="card in" style="--d:2"><h3>O histórico faz a maior parte</h3><p>Só ele já leva a <b>52,4%</b>; o modelo soma <b>+3,2 p.p.</b>, ganho incerto.</p></div>
+      <div class="card in" style="--d:3"><h3>A inspeção ajuda no material</h3><p>Falhas de material: <b>64,9%</b> contra 57,5% do histórico.</p></div>
+      <div class="card in" style="--d:4"><h3>Não é só esforço de inspeção</h3><p>Com a tonelagem controlada, as notas somam <b>+5,0 p.p.</b> (antes, +3,8).</p></div>
+      
     </div>
   </div>
 </section>
 
 <!-- 8 OPERAÇÃO -->
-<section class="slide" id="s8" data-title="A ferramenta em uso">
+<section class="slide" id="s7" data-title="A ferramenta em uso">
   <div class="head in">
     <p class="eyebrow">05 / Discussão · o resultado na rotina</p>
     <h2>O risco no <em>unifilar</em> que as equipes já usam</h2>
@@ -422,35 +395,43 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
   <div class="row in" style="--d:1;gap:28px;align-items:flex-start;flex:1;min-height:0">
     <video id="demoVid" src="ferramenta_demo.mp4" muted loop playsinline preload="auto" style="width:1020px;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff"></video>
     <div style="display:flex;flex-direction:column;gap:14px;flex:1">
-      <div class="card in" style="--d:2"><h3>Cor do km = chance de falha</h3><p class="small" style="font-size:17px">Alta: 5% mais arriscados · Média: 5–10% · Atenção: 10–20%. Retreinado todo mês.</p></div>
-      <div class="card in" style="--d:3"><h3>Lista em ordem de risco</h3><p class="small" style="font-size:17px">"Trechos que pedem atenção": por onde a equipe começa.</p></div>
-      <div class="card in" style="--d:4;border-color:var(--gold)"><h3>Cartão do trecho</h3><p class="small" style="font-size:17px">Por quê (SHAP), o que fazer e por qual ativo começar.</p></div>
-      <p class="note" style="line-height:1.6">Gravação da ferramenta publicada, com dados reais mascarados: ramais, pátios e quilometragem renomeados.<br><a href="https://mlsentinelime.streamlit.app" target="_blank" rel="noopener" style="color:var(--gold)">mlsentinelime.streamlit.app</a></p>
+      <div class="card in" style="--d:2"><h3>Cor do km = chance de falha</h3><p class="small" style="font-size:17px">Retreinado todo mês.</p></div>
+      <div class="card in" style="--d:3"><h3>Lista em ordem de risco</h3><p class="small" style="font-size:17px">Por onde a equipe começa.</p></div>
+      <div class="card in" style="--d:4;border-color:var(--gold)"><h3>Cartão do trecho</h3><p class="small" style="font-size:17px">Por quê (SHAP) e o que fazer.</p></div>
+      <p class="note" style="line-height:1.6">Ferramenta publicada com dados mascarados.<br><a href="https://mlsentinelime.streamlit.app" target="_blank" rel="noopener" style="color:var(--gold)">mlsentinelime.streamlit.app</a></p>
     </div>
   </div>
 </section>
 
 <!-- 9 ENCERRAMENTO -->
-<section class="slide" id="s9" data-title="Encerramento">
+<section class="slide" id="s8" data-title="Encerramento">
   <div class="head in">
     <p class="eyebrow">06 / Conclusões, limitações e trabalhos futuros</p>
-    <h2>O que falta para confiar no resultado <em>em campo</em>?</h2>
+    <h2>Dá para priorizar melhor <em>com o que já existe</em></h2>
   </div>
   <div class="cols3">
+    <div class="card in" style="--d:1;display:flex;flex-direction:column;gap:16px;border-color:var(--ok)">
+      <span class="note" style="color:var(--ok)">CONCLUSÕES</span>
+      <div class="list">
+        <div class="li"><span class="n">01</span><span><b>55,5% contra 41,1%</b> das falhas nos 10% priorizados.</span></div>
+        <div class="li"><span class="n">02</span><span>O ganho vem sobretudo do <b>histórico de falhas</b>.</span></div>
+        <div class="li"><span class="n">03</span><span>Já no unifilar das equipes, com o porquê de cada trecho.</span></div>
+      </div>
+    </div>
     <div class="card in" style="--d:1;display:flex;flex-direction:column;gap:16px">
       <span class="note" style="color:var(--risk)">LIMITAÇÕES</span>
       <div class="list">
-        <div class="li r"><span class="n">01</span><span><b>Tonelagem:</b> só por estação e até dez/2025, atribuída ao trecho de forma aproximada; por isso ficou na análise exploratória.</span></div>
-        <div class="li r"><span class="n">02</span><span><b>Notas reconstruídas:</b> não são uma fotografia do mês t, e inspeção sem achado não é registrada.</span></div>
-        <div class="li r"><span class="n">03</span><span><b>Alvo e critério:</b> falha oficial sem verificação em campo; critério atual reproduzido de forma aproximada; uma única ferrovia.</span></div>
+        <div class="li r"><span class="n">01</span><span><b>Tonelagem</b> só por estação, até dez/2025.</span></div>
+        <div class="li r"><span class="n">02</span><span><b>Notas reconstruídas</b>; inspeção sem achado não é registrada.</span></div>
+        <div class="li r"><span class="n">03</span><span><b>Falha sem verificação em campo</b>; uma única ferrovia.</span></div>
       </div>
     </div>
     <div class="card in" style="--d:2;display:flex;flex-direction:column;gap:16px;border-color:var(--gold)">
       <span class="note" style="color:var(--gold)">PRÓXIMOS PASSOS</span>
       <div class="list">
-        <div class="li"><span class="n">01</span><span>Tonelagem por segmento, atualizada continuamente, dentro do modelo principal.</span></div>
-        <div class="li"><span class="n">02</span><span>Guardar a fotografia mensal das notas e registrar também as inspeções sem achado.</span></div>
-        <div class="li"><span class="n">03</span><span>Teste em campo com as equipes: seguir a lista por alguns meses reduz as falhas?</span></div>
+        <div class="li"><span class="n">01</span><span>Tonelagem por segmento no modelo principal.</span></div>
+        <div class="li"><span class="n">02</span><span>Registrar também as inspeções sem achado.</span></div>
+        <div class="li"><span class="n">03</span><span>Teste em campo: seguir a lista reduz as falhas?</span></div>
       </div>
     </div>
   </div>
@@ -459,7 +440,7 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
       <a class="ibtn gold" href="artigo.pdf" target="_blank" rel="noopener" style="height:44px;font-size:17px;padding:0 20px">Ler o artigo (PDF)</a>
       <span style="font-size:30px;font-weight:600">Obrigado.</span>
     </div>
-    <p class="ia" style="flex:1;margin:0"><b>Declaração de uso de IA.</b> Esta apresentação e o trabalho foram preparados com o auxílio de IA — Claude (Anthropic) e Codex (OpenAI) —, utilizada no apoio ao código de tratamento e análise dos dados, com revisão independente do código por uma segunda ferramenta, nas figuras, no protótipo de interface, na revisão do texto e desta apresentação e, com o NotebookLM (Google), na conferência das citações. Todos os valores foram conferidos pelo autor diretamente nas bases. A IA é uma ferramenta, não uma autora; a responsabilidade pelo conteúdo é do autor.</p>
+    <p class="ia" style="flex:1;margin:0"><b>Uso de IA:</b> Claude e Codex no código, nas figuras e na revisão; NotebookLM na conferência das citações. Tudo conferido pelo autor, que responde pelo conteúdo.</p>
     <div class="card" style="display:flex;align-items:center;gap:16px;padding:14px 18px;border-color:var(--gold)">
       <svg viewBox="0 0 33 33" width="150" height="150" shape-rendering="crispEdges" aria-label="QR code do repositório"><rect width="33" height="33" fill="#F4F1E8"/><path d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM12,0h1v1h-1zM13,0h1v1h-1zM16,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM19,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM29,0h1v1h-1zM30,0h1v1h-1zM31,0h1v1h-1zM32,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM22,1h1v1h-1zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM8,2h1v1h-1zM9,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM24,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM15,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM8,7h1v1h-1zM9,7h1v1h-1zM10,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM18,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM0,8h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM32,9h1v1h-1zM2,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM11,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM1,12h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM9,12h1v1h-1zM12,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM21,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM31,12h1v1h-1zM1,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM20,13h1v1h-1zM22,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM1,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM31,14h1v1h-1zM0,15h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM13,15h1v1h-1zM16,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM29,15h1v1h-1zM30,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM32,16h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM11,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM23,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM1,18h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM22,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM0,19h1v1h-1zM1,19h1v1h-1zM5,19h1v1h-1zM7,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM23,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM0,20h1v1h-1zM1,20h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM32,20h1v1h-1zM0,21h1v1h-1zM1,21h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM25,21h1v1h-1zM26,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM0,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM9,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM0,23h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM0,26h1v1h-1zM1,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM15,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM0,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM18,28h1v1h-1zM21,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM0,29h1v1h-1zM2,29h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM12,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM20,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM32,29h1v1h-1zM0,30h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM11,30h1v1h-1zM17,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM0,31h1v1h-1zM6,31h1v1h-1zM10,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM16,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM25,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM0,32h1v1h-1zM1,32h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM12,32h1v1h-1zM14,32h1v1h-1zM17,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1z" fill="#0A1322"/></svg>
       <div style="display:flex;flex-direction:column;gap:6px;width:210px">
@@ -640,32 +621,6 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
     $('#byNotes').classList.toggle('on', by === 'n'); $('#byFails').classList.toggle('on', by === 'f');
   }
   $('#byNotes').onclick = () => sortRank('n'); $('#byFails').onclick = () => sortRank('f'); sortRank('n');
-
-  /* ---------- 3: literatura ---------- */
-  const meth = ['Previsão por trecho de 1 km', 'Horizonte de 90 dias + SHAP', 'Teste temporal sem vazamento', 'Captura no top 10%', 'Teste com tonelagem', 'Risco na ferramenta da equipe'];
-  const lit = [
-    { a: 'Liu et al. (2012)', s: 'Transportation Research Record', show: 'Trilhos e soldas fraturados são a causa mais frequente de descarrilamento no transporte de carga norte-americano.', use: 'A motivação: falha de via não é só atraso, é risco de acidente.', lim: 'estatística de acidentes; não prevê onde a falha vai ocorrer.', m: [] },
-    { a: 'Zeng et al. (2022)', s: 'IEEE Trans. Instrumentation and Measurement', show: 'Medições diárias de trens comerciais anteciparam 9 de 11 quebras de trilho com três meses de antecedência, explicadas com SHAP.', use: 'Horizonte da ordem de três meses e explicação de cada previsão por SHAP.', lim: 'depende de sensores embarcados que a ferrovia estudada não tem em toda a malha.', m: [1] },
-    { a: 'Zhang et al. (2020)', s: 'Joint Rail Conference', show: 'XGBoost prevê quebra de trilho por segmento com dados de via, tráfego, manutenção e falhas anteriores.', use: 'Segmento como unidade e histórico de falhas como grupo próprio de variáveis.', lim: 'usa variáveis físicas que não existem nos registros administrativos.', m: [0] },
-    { a: 'Kaufman et al. (2012)', s: 'ACM Trans. Knowledge Discovery from Data', show: 'Vazamento de informação do futuro infla o desempenho de modelos preditivos.', use: 'Protocolo temporal: treino, validação e teste único sem sobreposição de janelas.', lim: 'trata do método de avaliação, não do domínio ferroviário.', m: [2] },
-    { a: 'Wang et al. (2022)', s: 'Construction and Building Materials', show: 'Avalia a previsão pela fração da rede inspecionada contra a fração de quebras encontradas.', use: 'Métrica na unidade da decisão: falhas capturadas nos 10% de trechos priorizados.', lim: 'horizonte de um mês e um único modo de falha (trilho quebrado).', m: [3] },
-    { a: 'Ghofrani, Sun e He (2022)', s: 'Risk Analysis', show: 'A tonelagem bruta está entre os fatores mais importantes do risco de falha em linhas de carga pesada.', use: 'Testar a tonelagem: com o tráfego controlado, o sinal das notas cresceu.', lim: 'dados de outra ferrovia, com sensores de geometria e temperatura.', m: [4] },
-    { a: 'Bris-Peñalver et al. (2026)', s: 'Sensors · revisão', show: 'Qualidade dos dados e integração com as plataformas de gestão de ativos seguem como desafios em aberto.', use: 'Levar o risco para dentro do unifilar que as equipes já usam.', lim: 'revisão centrada em sensores, não em registros administrativos.', m: [5] }
-  ];
-  const stEl = $('#studies'), mc = $('#methodChips');
-  meth.forEach(t => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = t; mc.appendChild(c); });
-  lit.forEach((l, i) => {
-    const b = document.createElement('button'); b.className = 'study'; b.setAttribute('role', 'tab');
-    b.innerHTML = `<b>${l.a}</b><span>${l.s}</span>`; b.onclick = () => pickLit(i); stEl.appendChild(b);
-  });
-  function pickLit(i) {
-    const l = lit[i];
-    $$('.study').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
-    $('#litShow').textContent = l.show; $('#litUse').textContent = l.use;
-    $('#litLim').innerHTML = `<b>Limite de transferência:</b> ${l.lim}`;
-    $$('.chip', mc).forEach((c, k) => c.classList.toggle('on', l.m.includes(k)));
-  }
-  pickLit(0);
 
   /* ---------- 5: linha do tempo ---------- */
   const tl = $('#tl'), mx = m => 240 + m * 24; // m = meses desde jan/2023
@@ -965,7 +920,6 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
     t => { perspectiveTrack(t, 1170, 300, 470, .09, true, false); vignette(1100, 450, .5); },
     t => { scNet(t); vignette(800, 450, .75); },
     t => { scUltra(t); vignette(1200, 450, .7); },
-    t => { scStars(t); vignette(800, 450, .7); },
     t => { scStreams(t); vignette(800, 470, .7); },
     t => { scRings(t); vignette(1200, 700, .72); },
     t => { scRadar(t); vignette(1200, 600, .7); },
@@ -1007,23 +961,21 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
   function autoplay(i) {
     clearAuto();
     if (i === 2) { sortRank('n'); later(() => sortRank('f'), 3500); every(() => sortRank($('#byNotes').classList.contains('on') ? 'f' : 'n'), 7000); }
-    if (i === 3) { let k = 0; pickLit(0); every(() => { k = (k + 1) % lit.length; pickLit(k); }, 6500); }
-    if (i === 5) { tlR.value = 12; setT(12); later(() => { if (!tlTimer) $('#tlPlay').click(); }, 900); }
-    if (i === 6) {
+    if (i === 4) { tlR.value = 12; setT(12); later(() => { if (!tlTimer) $('#tlPlay').click(); }, 900); }
+    if (i === 5) {
       cr.value = 1; setCap(1);
       later(() => sweep(1, 30, 4200, v => { cr.value = v; setCap(v); },
         () => later(() => sweep(30, 10, 1800, v => { cr.value = v; setCap(v); }), 1200)), 900);
     }
     const v = $('#demoVid');
-    if (v) { if (i === 8) { try { v.currentTime = 0; v.play().catch(() => {}); } catch (_) {} } else v.pause(); }
+    if (v) { if (i === 7) { try { v.currentTime = 0; v.play().catch(() => {}); } catch (_) {} } else v.pause(); }
   }
   function onEnter(i) {
     autoplay(i);
     bg.style.opacity = 0; requestAnimationFrame(() => { drawBg(reduce ? 4000 : performance.now()); bg.style.opacity = 1; });
     if (i === 1) { drawGrid(); countUp(slides[1]); }
-    if (i === 4) countUp(slides[4]);
-    if (i !== 5 && tlTimer) { clearInterval(tlTimer); tlTimer = null; $('#tlPlay').textContent = '▶'; }
-    if (i === 5) { /* a animação do mês t segue sozinha */ }
+    if (i === 3) countUp(slides[3]);
+    if (i !== 4 && tlTimer) { clearInterval(tlTimer); tlTimer = null; $('#tlPlay').textContent = '▶'; }
   }
 
   /* ---------- início ---------- */
