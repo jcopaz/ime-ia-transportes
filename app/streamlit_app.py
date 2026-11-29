@@ -194,15 +194,15 @@ with aba2:
     for i, (t, txt) in enumerate(passos):
         cols[i % 3].markdown(f'<div class="cartao" style="margin-bottom:1rem"><b style="color:{OURO}">{t}</b><br>{txt}</div>',
                              unsafe_allow_html=True)
-    st.info("O teste (jan/2025 a out/2026) foi avaliado uma única vez, com todas as escolhas congeladas antes, para não deixar o futuro vazar para o passado.")
+    st.info("O teste (rankings de jan/2025 a ago/2026, falhas até out/2026) foi avaliado uma única vez, com todas as escolhas congeladas antes, para não deixar o futuro vazar para o passado.")
 
 # ---------------- aba 3: resultados ----------------
 with aba3:
-    st.markdown("Resultados agregados do artigo, no período de teste (828 falhas). **Estes números são reais e agregados**; o unifilar das outras abas é sintético.")
+    st.markdown("Resultados agregados do artigo, no período de teste (826 falhas; bases de 29/11/2026). **Estes números são reais e agregados**; o unifilar das outras abas é sintético.")
     curva = {
-        "Modelo completo": [0.0, 18.3, 26.1, 32.9, 38.8, 42.8, 45.8, 48.9, 51.7, 53.6, 55.56, 57.7, 59.5, 61.8, 63.3, 64.2, 65.5, 66.4, 67.5, 68.7, 69.5, 70.2, 71.0, 71.5, 72.6, 73.7, 74.7, 75.8, 76.3, 77.2, 77.8],
-        "Regra de histórico (H3)": [0.0, 21.1, 28.6, 32.7, 36.4, 41.3, 44.4, 47.2, 49.2, 50.7, 52.49, 54.4, 56.4, 58.4, 59.7, 60.9, 62.0, 62.9, 64.1, 65.4, 66.4, 67.1, 67.9, 69.0, 70.1, 71.1, 72.2, 73.1, 73.9, 74.8, 75.7],
-        "Critério atual (aproximado)": [0.0, 12.5, 17.7, 22.7, 26.8, 28.9, 30.6, 32.9, 35.6, 39.0, 41.55, 43.8, 46.1, 48.7, 50.1, 52.1, 53.5, 55.5, 56.4, 57.5, 59.2, 60.9, 62.5, 63.5, 65.0, 66.1, 67.4, 68.2, 69.2, 70.2, 71.2],
+        "Modelo completo": [0.0, 17.9, 25.9, 33.1, 38.6, 42.6, 46.3, 49.0, 51.7, 53.6, 55.54, 57.1, 58.7, 60.4, 62.3, 64.0, 65.2, 66.4, 67.2, 68.3, 69.2, 70.1, 70.9, 71.6, 72.9, 73.5, 74.5, 75.1, 75.9, 76.6, 77.5],
+        "Regra de histórico (H3)": [0.0, 21.0, 28.5, 32.7, 36.4, 41.1, 44.3, 47.0, 49.0, 50.6, 52.37, 54.3, 56.3, 58.3, 59.6, 60.8, 61.9, 62.8, 64.0, 65.3, 66.3, 67.1, 67.8, 68.9, 70.1, 71.0, 72.1, 73.0, 73.8, 74.7, 75.6],
+        "Critério atual (aproximado)": [0.0, 12.4, 17.6, 22.6, 26.6, 28.8, 30.1, 32.3, 35.2, 38.2, 41.08, 43.4, 45.8, 48.3, 49.7, 51.6, 53.1, 55.0, 56.0, 57.3, 58.7, 60.4, 62.1, 63.6, 64.6, 65.8, 66.9, 67.6, 68.7, 69.6, 70.5],
     }
     fr = st.slider("Trechos priorizados (%)", 1, 30, 10, key="cap_res")
     a, b = st.columns([1, 1.4])
@@ -224,8 +224,8 @@ with aba3:
     st.dataframe(pd.DataFrame({
         "Método": ["Ordem aleatória", "Critério atual (aproximado)", "Contagem de anomalias", "Regra de histórico (H3)",
                    "Modelo só histórico", "Modelo completo (Random Forest)", "Modelo completo + tonelagem (adicional)"],
-        "Captura em 10% (%)": ["10,0", "41,5", "47,4", "52,5", "53,8", "55,6", "57,3"],
-        "IC 95%": ["—", "33,5–49,4", "39,8–54,8", "44,4–59,7", "46,1–60,7", "48,1–62,4", "49,9–64,1"],
+        "Captura em 10% (%)": ["10,0", "41,1", "47,1", "52,4", "53,7", "55,5", "57,2"],
+        "IC 95%": ["—", "33,2–48,7", "39,5–54,3", "44,3–59,7", "46,0–60,5", "47,9–62,6", "49,7–64,0"],
     }), width="stretch", hide_index=True)
 
 st.divider()

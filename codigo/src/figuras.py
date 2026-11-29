@@ -85,7 +85,7 @@ def figura_protocolo(resumo: dict):
         ("Ajuste interno\n(treina a grade)", *lim("ajuste", "2023-01-01", "2024-02-01")),
         ("Validação\n(escolhe modelos e regra H)", *lim("validacao", "2024-05-01", "2024-10-01")),
         ("Treino final", *lim("treino_final", "2023-01-01", "2024-10-01")),
-        ("Teste\n(avaliado uma vez)", *lim("teste", "2025-01-01", "2026-07-01")),
+        ("Teste\n(avaliado uma vez)", *lim("teste", "2025-01-01", "2026-08-01")),
     ]
     fig, ax = plt.subplots(figsize=(7.0, 3.0))
     y = list(range(len(faixas) + 1))[::-1]       # de cima para baixo
@@ -259,7 +259,7 @@ def tabela_t2(t2: pd.DataFrame, comp: pd.DataFrame, resumo: dict) -> str:
            f"IC {num(nivel)}% (p.p.)": f"[{num(r['IC inf (p.p.)'], 2)}; {num(r['IC sup (p.p.)'], 2)}]"}
           for _, r in comp.iterrows()]
     boot = resumo.get("bootstrap", {}).get("replicas", 2000)
-    txt = ["# T2 — Resultado principal (teste 2025-01 a 2026-07)\n",
+    txt = ["# T2 — Resultado principal (teste 2025-01 a 2026-08)\n",
            tabela_md(pd.DataFrame(linhas)), "",
            "## Comparações primárias (diferença pareada na captura em 90 d, top 10%)\n",
            tabela_md(pd.DataFrame(pc)), "",

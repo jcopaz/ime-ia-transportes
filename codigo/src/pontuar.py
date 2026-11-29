@@ -176,7 +176,7 @@ def exportar_modelo_em_acao(modelo, X, contrib, chave, ramais, grupos, t, painel
       modelo_em_acao.pkl        — variáveis (X) e contribuições SHAP de cada trecho
                                   (Raio-X), rótulos legíveis, e o REPLAY do teste:
                                   scores do modelo do ESTUDO (treinado só até 2024-10)
-                                  e do score atual em cada mês de 2025-01 a 2026-07 +
+                                  e do score atual em cada mês do teste (2025-01 a 2026-08) +
                                   as falhas desses meses (até t+90 d do último).
     """
     PASTA_APP.mkdir(parents=True, exist_ok=True)

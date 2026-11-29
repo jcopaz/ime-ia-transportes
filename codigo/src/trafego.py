@@ -5,18 +5,20 @@ Atribui a cada trecho de 1 km a tonelagem dos pátios de origem e destino do
 entre-pátio mais próximo (média dos dois), somada nos 12 meses anteriores ao
 mês t. Depois do último mês disponível, usa o último ano disponível (sem
 informação futura). Compara, com a mesma configuração do modelo completo
-(Random Forest, folha mínima 50), quatro variantes:
+(a escolhida na validação, lida de resumo_avaliacao.json), quatro variantes:
     completo, completo + tráfego, só histórico, só histórico + tráfego.
 
 Uso:  python -m src.trafego   (depois de src.carregar e src.painel)
 """
+import json
+
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from src import avaliacao as A
 from src import config as C
+from src.modelos import construir
 
 
 def ler_tonelagem() -> pd.DataFrame:
@@ -67,6 +69,7 @@ def main():
     p = pd.read_pickle(C.PASTA_PROCESSADOS / "painel.pkl")
     falhas = pd.read_pickle(C.PASTA_PROCESSADOS / "falhas.pkl")
     trechos = pd.read_pickle(C.PASTA_PROCESSADOS / "trechos.pkl")
+    cfg = json.loads((C.PASTA_TABELAS / "resumo_avaliacao.json").read_text(encoding="utf-8"))["selecao_validacao"]["parametros"]
     p = variavel_trafego(p, trechos)
     A.GRUPOS["TRAF"] = ["log_tb_12m"]
     variantes = {"completo": ["HIST", "CONTEXTO", "ANOM"], "completo_traf": ["HIST", "CONTEXTO", "ANOM", "TRAF"],
@@ -74,12 +77,9 @@ def main():
     ajuste, validacao, treino, teste = A.divisoes(p)
     ramais = sorted(p["ramal"].unique())
 
-    def rf():
-        return RandomForestClassifier(n_estimators=500, min_samples_leaf=50, max_features="sqrt",
-                                      class_weight="balanced_subsample", n_jobs=-1, random_state=C.SEMENTE)
-
     def pontuar(base, alvo, grupos):
-        m = rf().fit(A.matriz(base, ramais, grupos), base["y"].to_numpy())
+        m = construir(cfg, base["y"].to_numpy())
+        m.fit(A.matriz(base, ramais, grupos), base["y"].to_numpy())
         return pd.Series(m.predict_proba(A.matriz(alvo, ramais, grupos))[:, 1], index=alvo.index)
 
     scores = {k: pontuar(treino, teste, g) for k, g in variantes.items()}

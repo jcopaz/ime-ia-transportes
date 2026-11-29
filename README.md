@@ -11,7 +11,7 @@ Autor: Júlio César de Oliveira Paz
 | Apresentação (HTML5) | <https://jcopaz.github.io/ime-ia-transportes/> |
 | Artigo (short paper, PDF) | [`artigo.pdf`](artigo.pdf) |
 | Código do estudo | [`codigo/`](codigo/) |
-| Demonstração (Streamlit, dados sintéticos) | <https://ime-ia-transportes.streamlit.app> |
+| Demonstração (Streamlit, dados sintéticos) | <https://mlsentinelime.streamlit.app> |
 
 ## O problema
 
@@ -20,7 +20,7 @@ A equipe de manutenção registra dezenas de milhares de anomalias de via por an
 ## O que foi feito
 
 - Painel mensal trecho de 1 km × mês, com 69.124 observações (jan/2023 a ago/2026) e 56 variáveis de histórico de falhas, anomalias de inspeção e contexto.
-- Divisão temporal com ajuste, validação e treino final; o período de teste (jan/2025 a out/2026, 828 falhas) foi avaliado uma única vez.
+- Divisão temporal com ajuste, validação e treino final; o período de teste (rankings de jan/2025 a ago/2026; 826 falhas até out/2026) foi avaliado uma única vez. Números da rodada de 29/11/2026, com as bases atualizadas nessa data.
 - Comparação entre o critério atual, a contagem de anomalias, regras de histórico de falhas, regressão logística, Random Forest e XGBoost.
 - Métrica na unidade da decisão: fração das falhas dos 90 dias seguintes que estava nos 10% de trechos de maior risco, com intervalos por bootstrap por trecho.
 - Análise adicional com a tonelagem bruta transportada.
@@ -30,13 +30,13 @@ A equipe de manutenção registra dezenas de milhares de anomalias de via por an
 | Método | Captura em 10% dos trechos |
 |---|---|
 | Ordem aleatória | 10,0% |
-| Critério atual (aproximado) | 41,5% |
-| Contagem de anomalias | 47,4% |
-| Melhor regra de histórico (H3) | 52,5% |
-| Modelo completo (Random Forest) | **55,6%** |
-| Modelo completo + tonelagem (adicional) | 57,3% |
+| Critério atual (aproximado) | 41,1% |
+| Contagem de anomalias | 47,1% |
+| Melhor regra de histórico (H3) | 52,4% |
+| Modelo completo (Random Forest, folha mínima 20) | **55,5%** |
+| Modelo completo + tonelagem (adicional) | 57,2% |
 
-O modelo captura 14,0 p.p. a mais que o critério atual (IC 98,3%: 8,4 a 19,9). A maior parte do ganho vem do histórico de falhas. Com a tonelagem controlada, a contribuição das anomalias de inspeção sobe de 3,7 para 5,9 p.p., o que indica que o sinal das notas não é apenas esforço de inspeção.
+O modelo captura 14,5 p.p. a mais que o critério atual (IC 98,3%: 8,7 a 20,3). A maior parte do ganho vem do histórico de falhas. Com a tonelagem controlada, a contribuição das anomalias de inspeção sobe de 3,8 para 5,0 p.p. (IC 98,3%: 1,8 a 8,3), o que indica que o sinal das notas não é apenas esforço de inspeção.
 
 ## Dados e confidencialidade
 

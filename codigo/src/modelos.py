@@ -16,7 +16,7 @@ Protocolo (sem vazamento; o teste é olhado UMA vez, no fim):
   3. Treino final (t ≤ 2024-10) → retreina: completo e só anomalias com a
      configuração do completo; só histórico com a sua; e só histórico com a
      configuração do completo (ablação de arquitetura fixa, T3(i)).
-  4. Teste (2025-01 a 2026-07; falhas de 2025-01-01 a 2026-09-28) → avalia
+  4. Teste (2025-01 a 2026-08; falhas de 2025-01-01 a 2026-10-29) → avalia
      uma vez; ICs por bootstrap por trecho.
 """
 import datetime as dt
