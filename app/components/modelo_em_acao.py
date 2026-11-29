@@ -27,6 +27,20 @@ except ImportError:
 from core.glossarios import nome_ramal
 from core.risco_ml import CORES_FAIXA, FAIXAS, PASTA_APP_ML, carregar_resultados_estudo, trechos_do_recorte
 
+# Desenho das células de 1 km no replay (copiado de components/unifilar.py da ferramenta original)
+_JS_RENDER_FAIXA = (
+    "function(params, api){"
+    "var a = api.coord([api.value(0), api.value(2)]);"
+    "var b = api.coord([api.value(1), api.value(2)]);"
+    "var h = api.size([0, 1])[1] * 0.9;"
+    "var cs = params.coordSys;"
+    "var x0 = Math.max(a[0], cs.x), x1 = Math.min(b[0], cs.x + cs.width);"
+    "if (x1 <= x0) { return; }"
+    "return {type: 'rect', shape: {x: x0, y: a[1] - h / 2, width: Math.max(x1 - x0 - 0.6, 0.6), height: h},"
+    " style: api.style({stroke: 'rgba(255,255,255,0.9)', lineWidth: 0.6})};"
+    "}"
+)
+
 COR_PRIMARIA = "#1e3a5f"
 COR_SOBE = "#dc2626"      # aumenta o risco
 COR_DESCE = "#16a34a"     # reduz o risco
@@ -314,7 +328,6 @@ def _replay(pacote: dict, ramal: str, chave: str) -> None:
                                         f"{' · ✅ score atual' if f.top_sentinel else ' · ❌ score atual'}<br/>"
                                         f"{pd.Timestamp(f.data):%d/%m/%Y} · KM {float(f.km):.1f}<br/>{f.defeito or ''}")})
         km_lo, km_hi = float(rr["seg"].min()), float(rr["seg"].max()) + 1
-        from components.unifilar import _JS_RENDER_FAIXA
         option = {
             "tooltip": {**_TOOLTIP, "formatter": JsCode("function(p){ return p.data.tooltipHTML || ''; }").js_code},
             "grid": {"left": 170, "right": 30, "top": 10, "bottom": 50},
