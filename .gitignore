@@ -6,3 +6,6 @@ __pycache__/
 *.xlsx
 *.pkl
 *.joblib
+
+# exceção: dados MASCARADOS da demonstração pública (gerados por codigo/src/mascarar_publico.py)
+!app/dados/*.pkl

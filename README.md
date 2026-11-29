@@ -11,7 +11,7 @@ Autor: Júlio César de Oliveira Paz
 | Apresentação (HTML5) | <https://jcopaz.github.io/ime-ia-transportes/> |
 | Artigo (short paper, PDF) | [`artigo.pdf`](artigo.pdf) |
 | Código do estudo | [`codigo/`](codigo/) |
-| Demonstração (Streamlit, dados sintéticos) | <https://mlsentinelime.streamlit.app> |
+| Demonstração (Streamlit, dados reais mascarados) | <https://mlsentinelime.streamlit.app> |
 
 ## O problema
 
@@ -73,7 +73,17 @@ Este trabalho foi preparado com o auxílio de IA — Claude (Anthropic) e Codex 
 
 ## Demonstração interativa (Streamlit)
 
-A pasta [`app/`](app/) traz uma demonstração pública do unifilar de risco, com zoom da malha ao trecho de 1 km, motivos e ação sugerida, além dos resultados agregados do estudo. **A malha e os números do unifilar são sintéticos**, gerados em [`app/dados_sinteticos.py`](app/dados_sinteticos.py); nenhum dado da ferrovia estudada é usado.
+<https://mlsentinelime.streamlit.app> abre a **mesma ferramenta usada pelas equipes**: unifilar com zoom da malha ao ativo, risco de falha em 90 dias por trecho de 1 km, motivos (SHAP) e ação sugerida, além da aba "Como o modelo funciona" e dos resultados do estudo.
+
+Os dados são os **reais do mês de referência (nov/2026), mascarados** por [`codigo/src/mascarar_publico.py`](codigo/src/mascarar_publico.py), que roda no ambiente da empresa e só então gera os arquivos de [`app/dados/`](app/dados/):
+
+- ramais renomeados para R01–R27 e pátios para P001… (ordem embaralhada);
+- quilometragem deslocada em cada ramal (distâncias preservadas, km absoluto não);
+- sem coordenadas, sem número, texto ou causa raiz descritiva das notas e falhas;
+- ativos renomeados por tipo e ordem no ramal (AMV 01, Linha 1…);
+- o modelo treinado **não** é publicado (por isso a versão pública não tem o simulador "E se…?").
+
+O script termina com uma verificação que procura qualquer código real de ramal ou pátio nos arquivos gerados e interrompe se encontrar. A demonstração anterior, com malha sintética, continua em [`app/demo_sintetica.py`](app/demo_sintetica.py).
 
 ```bash
 pip install -r app/requirements.txt
