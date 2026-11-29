@@ -1,0 +1,114 @@
+{
+  "selecao_validacao": {
+    "configuracao": "Random Forest folha=20",
+    "parametros": {
+      "nome": "Random Forest folha=20",
+      "classe": "RF",
+      "min_samples_leaf": 20
+    },
+    "configuracao_so_historico": "Regressão logística C=0.01",
+    "parametros_so_historico": {
+      "nome": "Regressão logística C=0.01",
+      "classe": "LR",
+      "C": 0.01
+    },
+    "melhor_H": "H3",
+    "melhor_H_definicao": "falhas_36m + 0,3·viz_falhas_12m",
+    "criterio": "captura 90 d top 10% na validação; desempate PR-AUC",
+    "n_configuracoes_grade": 10,
+    "protocolo_anterior": {
+      "configuracao": "Random Forest folha=50",
+      "melhor_H": "H3",
+      "criterio": "captura no mês top 10%; desempate PR-AUC"
+    },
+    "revisao": "métrica principal alterada para captura em 90 d após revisão independente de 2026-10-16 (coerência com o alvo); captura no mês mantida como sensibilidade"
+  },
+  "periodos": {
+    "ajuste": {
+      "meses": "2023-01-01 a 2024-02-01",
+      "n_meses": 14,
+      "linhas": 21994,
+      "positivos_%": 6.41
+    },
+    "validacao": {
+      "meses": "2024-05-01 a 2024-10-01",
+      "n_meses": 6,
+      "linhas": 9426,
+      "positivos_%": 8.31
+    },
+    "treino_final": {
+      "meses": "2023-01-01 a 2024-10-01",
+      "n_meses": 22,
+      "linhas": 34562,
+      "positivos_%": 6.96
+    },
+    "teste": {
+      "meses": "2025-01-01 a 2026-08-01",
+      "n_meses": 20,
+      "linhas": 31420,
+      "positivos_%": 5.58
+    }
+  },
+  "eventos": {
+    "metrica_principal": "captura_90d",
+    "validacao": 485,
+    "teste": 826,
+    "validacao_mes": 390,
+    "teste_mes": 787,
+    "validacao_janela_falhas": "2024-05-01 a 2024-12-29",
+    "teste_janela_falhas": "2025-01-01 a 2026-10-29",
+    "teste_rankings_por_falha": {
+      "1": 60,
+      "2": 96,
+      "3": 666,
+      "4": 4
+    },
+    "teste_cobertura_completa": 695,
+    "teste_trechos_com_evento": 395,
+    "teste_participacao_10_trechos_com_mais_eventos_%": 19.13,
+    "teste_thp_total_h": 1113.8
+  },
+  "definicao_metricas": {
+    "captura_90d": "cada falha da data d é coberta pelos rankings mensais t com t ≤ d < t + 90 d (mesma janela do alvo); captura da falha = média, nesses rankings, da captura esperada do seu trecho no top 10% (empates divididos); cada falha pesa 1",
+    "captura_mes": "cada falha conta só no ranking do início do seu mês; captura esperada do seu trecho no top 10% (empates divididos)"
+  },
+  "registro": {
+    "selecao_gravada_em": "2026-11-29T13:48:53.513685",
+    "teste_pontuado_em": "2026-11-29T13:48:53.518779"
+  },
+  "taxa_positivos_por_mes_teste_%": {
+    "2025-01-01": 6.3,
+    "2025-02-01": 6.3,
+    "2025-03-01": 6.05,
+    "2025-04-01": 6.05,
+    "2025-05-01": 6.37,
+    "2025-06-01": 6.43,
+    "2025-07-01": 6.37,
+    "2025-08-01": 6.3,
+    "2025-09-01": 5.67,
+    "2025-10-01": 6.37,
+    "2025-11-01": 5.47,
+    "2025-12-01": 5.6,
+    "2026-01-01": 4.84,
+    "2026-02-01": 5.22,
+    "2026-03-01": 4.96,
+    "2026-04-01": 5.6,
+    "2026-05-01": 5.47,
+    "2026-06-01": 4.84,
+    "2026-07-01": 4.14,
+    "2026-08-01": 3.25
+  },
+  "n_variaveis": {
+    "completo": 56,
+    "so_historico": 34,
+    "so_anomalias": 50
+  },
+  "bootstrap": {
+    "replicas": 2000,
+    "semente": 42,
+    "cluster": "trecho (ramal, seg)",
+    "nivel_primario": 0.9833
+  },
+  "horizonte_dias": 90,
+  "top_fracao": 0.1
+}

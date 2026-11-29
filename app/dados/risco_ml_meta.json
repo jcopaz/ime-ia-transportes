@@ -1,0 +1,25 @@
+{
+  "mes_referencia": "2026-11-01",
+  "horizonte_dias": 90,
+  "modelo": "Random Forest folha=20",
+  "versao_modelo": "Random Forest folha=20 · treino 2023-01..2026-08 · gerado 2026-11-29",
+  "gerado_em": "2026-11-29",
+  "motivos_metodo": "SHAP",
+  "treinado_com_meses": "2023-01-01 a 2026-08-01",
+  "linhas_treino": 69124,
+  "trechos_pontuados": 1571,
+  "ultima_falha_na_base": "2026-11-26",
+  "ultima_nota_na_base": "2026-11-12",
+  "estudo_treino_final": "2023-01-01 a 2024-10-01",
+  "estudo_teste": "2025-01-01 a 2026-08-01",
+  "captura_top10_teste_%": {
+    "Modelo completo": 55.54,
+    "Score Sentinel (aproximado)": 41.08
+  },
+  "captura_top10_teste_metrica": "captura em 90 dias (falhas em [t, t+90d) cobertas pelos rankings mensais)",
+  "captura_mes_top10_teste_%": {
+    "Modelo completo": 55.91,
+    "Score Sentinel (aproximado)": 41.68
+  },
+  "taxa_base_%": 6.32
+}

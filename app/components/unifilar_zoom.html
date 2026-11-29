@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#F5F6F8;color:#1B2430;font-family:'IBM Plex Sans',system-ui,'Segoe UI',sans-serif}
+button{font-family:inherit}
+button:focus-visible,summary:focus-visible{outline:3px solid #C8962E;outline-offset:2px}
+summary{cursor:pointer}
+.pagina{display:flex;flex-direction:column;gap:16px;padding:2px}
+.caixa{background:#fff;border:1px solid #E3E6EB;border-radius:14px}
+.topo{background:#13223F;color:#fff;border-radius:14px;padding:16px 22px}
+.topo small{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#E2B13C;font-weight:600}
+.topo h1{margin:4px 0;font-size:24px;font-weight:700}
+.topo span{font-size:14px;color:#C9D3E3}
+.mapa{padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.linha{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.contexto b{display:block;font-size:16px;color:#13223F}
+.contexto span{font-size:13px;color:#5B6577}
+.comandos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bt{width:44px;height:44px;border-radius:10px;border:1px solid #C9D3E3;background:#fff;font-size:20px;cursor:pointer;color:#13223F}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px}
+.legenda i{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-2px}
+.legenda i.los{border-radius:2px;transform:rotate(45deg);background:#13223F;width:10px;height:10px}
+.legenda .nota{color:#5B6577}
+#grafico{width:100%;height:440px}
+.ajuda{font-size:12px;color:#5B6577}
+.baixo{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.lista{flex:1 1 300px;min-width:0;padding:18px;display:flex;flex-direction:column;gap:8px}
+.lista h2,.cartao h2{margin:0;font-size:18px;color:#13223F}
+.lista p{margin:0;font-size:13px;color:#5B6577}
+#lista{display:flex;flex-direction:column;gap:8px;max-height:620px;overflow:auto;padding:2px}
+.item{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border-radius:10px;cursor:pointer;text-align:left;background:#fff;border:1px solid #E3E6EB}
+.item.sel{background:#EEF2F7;border-color:#13223F}
+.item .pos{font-size:13px;color:#5B6577;width:22px;text-align:right}
+.item .tx{display:flex;flex-direction:column;gap:2px}
+.item .tx b{font-size:15px;color:#1B2430;font-weight:600}
+.item .tx span{font-size:13px;color:#5B6577}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cartao{flex:999 1 560px;min-width:0;padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cab h2{font-size:22px}
+.cab span.lc{font-size:15px;color:#5B6577}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.duas{grid-template-columns:1fr}}
+.bloco{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-size:15px;background:#F5F6F8}
+.bloco small{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5B6577}
+.bloco.acao{background:#FBF5E6;font-weight:600}
+.bloco.acao small{color:#7A5A12}
+.resumo{border-radius:10px;padding:12px 14px;font-size:15px;background:#F5F6F8}
+.resumo.repete{background:#FDE8E6;color:#7A1409;font-weight:600}
+.falha{border:1px solid #E3E6EB;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
+.falha summary{font-size:15px;font-weight:600;color:#13223F}
+.falha summary span{font-size:13px;font-weight:400;color:#5B6577}
+.falha .frat{font-size:12px;font-weight:700;font-style:normal;border-radius:999px;padding:2px 8px;background:#FDE8E6;color:#9A1B10}
+.falha dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 10px;margin:8px 0 0}
+.falha dt{font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#5B6577;padding-top:2px}
+.falha dd{margin:0}
+.falha .pend{color:#7A5A12}
+.ativo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border-radius:10px;border:1px solid #E3E6EB;background:#fff}
+.ativo.um{border-color:#C8962E;background:#FFFBF0}
+.ativo .ord{font-size:18px;font-weight:700;color:#13223F;width:34px}
+.ativo .tx{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0;font-size:15px}
+.ativo .tx b{font-weight:600}
+.ativo .tx b span{font-weight:400;color:#5B6577}
+.ativo .tx small{font-size:13px;color:#5B6577}
+.ativo .def{font-size:14px;white-space:nowrap}
+.ativo .fal{font-size:13px;font-weight:600;white-space:nowrap;border-radius:999px;padding:3px 10px;background:#F1F3F6;color:#5B6577}
+.ativo .fal.sim{background:#FDE8E6;color:#9A1B10}
+.selo{font-size:12px;font-weight:700;color:#13223F;background:#E2B13C;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.limpar{border:1px solid #C9D3E3;background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;color:#13223F}
+.tecnico{padding:14px 22px}
+.tecnico summary{font-size:15px;font-weight:600;color:#13223F}
+.tecnico div{font-size:14px;color:#3A4556;display:flex;flex-direction:column;gap:6px;padding-top:10px}
+h3{margin:0;font-size:16px;color:#13223F}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header class="topo">
+    <small>Unifilar · Via Permanente</small>
+    <h1>Onde a via pode falhar nos próximos 3 meses</h1>
+    <span id="sub"></span>
+  </header>
+
+  <section class="caixa mapa">
+    <div class="linha">
+      <div class="contexto"><b id="janela"></b><span>Em cima, o ramal inteiro. Embaixo, os ativos do trecho escolhido.</span></div>
+      <div class="comandos">
+        <button type="button" class="bt" id="esq" aria-label="Mover para o KM menor">◀</button>
+        <button type="button" class="bt" id="menos" aria-label="Afastar">−</button>
+        <button type="button" class="bt" id="mais" aria-label="Aproximar">+</button>
+        <button type="button" class="bt" id="dir" aria-label="Mover para o KM maior">▶</button>
+      </div>
+    </div>
+    <div class="legenda">
+      <b>Cor = chance de falha:</b>
+      <span><i style="background:#B42318"></i>Alta</span>
+      <span><i style="background:#E8833A"></i>Média</span>
+      <span><i style="background:#F4D35E"></i>Atenção</span>
+      <span><i style="background:#D5DAE1"></i>Fora das faixas, mas já falhou</span>
+      <span><i class="los"></i>Falha no último ano</span>
+      <span class="nota">· Pulsando = ponto crítico · Tamanho = defeitos abertos ·
+        <i style="width:10px;height:10px;box-shadow:0 0 0 3px #13223F;margin:0 4px"></i>contorno escuro = já falhou</span>
+    </div>
+    <div id="grafico"></div>
+    <div class="ajuda">Arraste a barra entre os gráficos, ou clique no trecho corrido, para escolher o range. Sobre os ativos, use a roda do mouse para aproximar e arraste para os lados. A cor vem do modelo (chance de falha do km); o tamanho, dos defeitos abertos no ativo.</div>
+  </section>
+
+  <div class="baixo">
+    <section class="caixa lista">
+      <h2>Trechos que pedem atenção</h2>
+      <p>Do mais para o menos urgente. Clique para ir até o trecho.</p>
+      <div id="lista"></div>
+    </section>
+    <section class="caixa cartao" id="cartao"></section>
+  </div>
+
+  <details class="caixa tecnico">
+    <summary>Detalhes técnicos</summary>
+    <div id="tecnico"></div>
+  </details>
+</div>
+
+<script>/*__ECHARTS__*/</script>
+<script>
+const D = /*__DADOS__*/null;
+const COR = {alto:'#B42318', medio:'#E8833A', atencao:'#F4D35E', normal:'#D5DAE1'};
+const TXT = {alto:'Alta', medio:'Média', atencao:'Atenção', normal:'Fora das faixas'};
+const TXTCOR = {alto:'#FFFFFF', medio:'#1B2430', atencao:'#1B2430', normal:'#1B2430'};
+const RAIAS = ['Outros', 'Linhas', 'AMV'];
+const L = Math.max(D.km1 - D.km0, 0.2);
+const SPAN_MIN = Math.min(0.2, L), SPAN_MAX = Math.min(60, L), SPAN_INICIO = Math.min(30, L);
+const ESQ = 70, DIR = 24;
+const SEM_MOVIMENTO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = {a: D.km0, b: D.km0 + SPAN_INICIO, seg: null, ativo: null, nomes: false};
+const $ = (id) => document.getElementById(id);
+const trechoDe = new Map(D.trechos.map((t) => [t.seg, t]));
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const virg = (x, c) => x.toFixed(c).replace('.', ',');
+const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+const pill = (n) => `<span class="pill" style="background:${COR[n]};color:${TXTCOR[n]}">${n === 'normal' ? TXT[n] : 'Chance ' + TXT[n].toLowerCase()}</span>`;
+const kmTitulo = (s) => `KM ${s}–${s + 1}`;
+
+// ---- Gráfico: um só, com dois eixos de KM ligados pela barra de seleção
+const faixas = D.trechos.filter((t) => t.nivel !== 'normal');
+const kmRect = (t) => ({value: [t.seg, t.seg + 1], seg: t.seg});
+const retangulo = (estilo) => (p, api) => {
+  const a = api.coord([api.value(0), 0]), b = api.coord([api.value(1), 0]), g = p.coordSys;
+  const x0 = Math.max(a[0], g.x), x1 = Math.min(b[0], g.x + g.width);
+  if (x1 <= x0) return undefined;
+  return {type: 'rect', shape: {x: x0, y: g.y, width: Math.max(x1 - x0, 1.2), height: g.height}, style: estilo(p.dataIndex)};
+};
+const pontos = D.pontos.map((p, i) => ({
+  value: [p.x, RAIAS.indexOf(p.raia)], i, symbolSize: p.tam,
+  itemStyle: {color: COR[p.nivel], opacity: .92, borderColor: p.falhas ? '#13223F' : '#FFFFFF', borderWidth: p.falhas ? 3 : 1},
+}));
+const rotulo = {show: false, position: 'top', fontSize: 11, color: '#13223F', backgroundColor: '#fff', padding: [2, 5], borderRadius: 4,
+                formatter: (p) => D.pontos[p.data.i].nome};
+const serieBolhas = (id, pulsa, periodo) => ({
+  id, type: periodo && !SEM_MOVIMENTO ? 'effectScatter' : 'scatter', xAxisIndex: 1, yAxisIndex: 1, label: rotulo,
+  data: pontos.filter((b) => D.pontos[b.i].pulsa === pulsa), labelLayout: {hideOverlap: true}, z: 5,
+  ...(periodo ? {rippleEffect: {period: periodo, scale: 2, brushType: 'fill'}} : {}),
+});
+const eixoKm = (grade) => ({
+  type: 'value', gridIndex: grade, min: D.km0, max: D.km1, splitLine: {show: false},
+  axisLabel: {color: '#5B6577', fontSize: 11, hideOverlap: true, formatter: (v) => String(Math.round(v * 100) / 100).replace('.', ',')},
+  axisPointer: {show: true, snap: false, triggerTooltip: false, lineStyle: {color: '#13223F', type: 'dashed'},
+                label: {show: true, backgroundColor: '#13223F', formatter: (p) => 'KM ' + virg(p.value, 2)}},
+});
+
+const chart = echarts.init($('grafico'));
+chart.setOption({
+  animation: false,
+  axisPointer: {link: [{xAxisIndex: 'all'}]},
+  tooltip: {trigger: 'item', confine: true, formatter: dica, backgroundColor: '#fff', borderColor: '#13223F', textStyle: {color: '#1B2430', fontSize: 13}},
+  grid: [{left: ESQ, right: DIR, top: 30, height: 46, backgroundColor: '#EEF0F3', show: true, borderWidth: 0},
+         {left: ESQ, right: DIR, top: 156, height: 250, backgroundColor: '#FAFBFC', show: true, borderColor: '#E3E6EB'}],
+  xAxis: [eixoKm(0), eixoKm(1)],
+  yAxis: [{type: 'value', gridIndex: 0, min: 0, max: 1, show: false},
+          {type: 'category', gridIndex: 1, data: RAIAS, axisTick: {show: false}, axisLine: {show: false},
+           axisLabel: {fontWeight: 600, color: '#13223F'}, splitArea: {show: true, areaStyle: {color: ['#FFFFFF', '#F5F6F8']}}}],
+  dataZoom: [
+    {type: 'slider', xAxisIndex: 1, left: ESQ, right: DIR, top: 104, height: 24, showDataShadow: false, filterMode: 'none',
+     startValue: st.a, endValue: st.b, minValueSpan: SPAN_MIN, maxValueSpan: SPAN_MAX, throttle: 30, brushSelect: true,
+     fillerColor: 'rgba(19,34,63,.28)', borderColor: '#C9D3E3', handleStyle: {color: '#13223F'}, moveHandleSize: 6,
+     labelFormatter: (v) => 'KM ' + virg(v, 1)},
+    {type: 'inside', xAxisIndex: 1, filterMode: 'none', minValueSpan: SPAN_MIN, maxValueSpan: SPAN_MAX, throttle: 30},
+  ],
+  series: [
+    {id: 'faixa', type: 'custom', xAxisIndex: 0, yAxisIndex: 0, data: faixas.map(kmRect), encode: {x: [0, 1]},
+     renderItem: retangulo((i) => ({fill: COR[faixas[i].nivel]}))},
+    {id: 'patios', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, silent: true, symbol: 'rect', symbolSize: [3, 8], tooltip: {show: false},
+     itemStyle: {color: '#13223F'}, data: D.patios.map((p) => ({value: [p.km, 1], nome: p.nome})), labelLayout: {hideOverlap: true},
+     label: {show: true, position: 'top', fontSize: 11, fontWeight: 600, color: '#13223F', formatter: (p) => p.data.nome}},
+    {id: 'falhas', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, symbol: 'diamond', symbolSize: 10, z: 4,
+     itemStyle: {color: '#13223F', borderColor: '#fff', borderWidth: 1}, data: D.falhas.map((f, i) => ({value: [f.km, .5], f: i}))},
+    {id: 'selTopo', type: 'custom', xAxisIndex: 0, yAxisIndex: 0, silent: true, tooltip: {show: false}, z: 3, data: [], encode: {x: [0, 1]},
+     renderItem: retangulo(() => ({fill: 'none', stroke: '#13223F', lineWidth: 2}))},
+    {id: 'tinta', type: 'custom', xAxisIndex: 1, yAxisIndex: 1, data: faixas.map(kmRect), encode: {x: [0, 1]}, z: 1,
+     renderItem: retangulo((i) => ({fill: COR[faixas[i].nivel], opacity: .13}))},
+    {id: 'selAtivos', type: 'custom', xAxisIndex: 1, yAxisIndex: 1, silent: true, tooltip: {show: false}, z: 2, data: [], encode: {x: [0, 1]},
+     renderItem: retangulo(() => ({fill: 'rgba(19,34,63,.06)', stroke: '#13223F', lineWidth: 1.5}))},
+    serieBolhas('ativos', ''),
+    serieBolhas('pulsoAlta', 'alta', 1.6),
+    serieBolhas('pulsoMedia', 'media', 2.4),
+  ],
+});
+
+function dica(p) {
+  if (p.seriesId === 'faixa' || p.seriesId === 'tinta') {
+    const t = trechoDe.get(p.data.seg);
+    return `<b>${esc(kmTitulo(t.seg))}</b><br>Chance ${TXT[t.nivel].toLowerCase()}${t.local ? ' · ' + esc(t.local) : ''}`;
+  }
+  if (p.seriesId === 'falhas') {
+    const f = D.falhas[p.data.f];
+    return `<b>${esc(f.data)} · ${esc(f.defeito)}</b><br>${esc(f.ativo)} · KM ${virg(f.km, 1)}`;
+  }
+  const a = D.pontos[p.data.i];
+  return `<b>${esc(a.nome)}</b> · KM ${virg(a.km, 2)}<br>Chance ${TXT[a.nivel].toLowerCase()} · ${plural(a.notas, 'defeito aberto', 'defeitos abertos')}` +
+    (a.falhas ? `<br>${plural(a.falhas, 'falha', 'falhas')} no último ano` : '');
+}
+
+function janelaTexto() {
+  const j = st.b - st.a, c = j < 3 ? 1 : 0;
+  const larg = j >= 1 ? virg(j, j < 10 ? 1 : 0) + ' km' : Math.round(j * 1000) + ' m';
+  $('janela').textContent = `Mostrando do KM ${virg(st.a, c)} ao KM ${virg(st.b, c)} (${larg})`;
+  const nomes = j < 2;
+  if (nomes !== st.nomes) {
+    st.nomes = nomes;
+    chart.setOption({series: ['ativos', 'pulsoAlta', 'pulsoMedia'].map((id) => ({id, label: {show: nomes}}))});
+  }
+}
+chart.on('datazoom', (e) => {
+  const p = e.batch ? e.batch[0] : e;
+  st.a = p.startValue != null ? p.startValue : D.km0 + (D.km1 - D.km0) * p.start / 100;
+  st.b = p.endValue != null ? p.endValue : D.km0 + (D.km1 - D.km0) * p.end / 100;
+  janelaTexto();
+});
+function irPara(centro, span) {
+  const j = Math.min(SPAN_MAX, Math.max(SPAN_MIN, span));
+  const a = Math.min(D.km0 + L - j, Math.max(D.km0, centro - j / 2));
+  chart.dispatchAction({type: 'dataZoom', dataZoomIndex: 0, startValue: a, endValue: a + j});
+}
+function selecionar(seg, ativo) {
+  st.seg = seg; st.ativo = ativo;
+  const dados = [{value: [seg, seg + 1]}];
+  chart.setOption({series: [{id: 'selTopo', data: dados}, {id: 'selAtivos', data: dados}]});
+  desenharLista(); desenharCartao();
+}
+chart.on('click', (p) => {
+  if (p.seriesId === 'faixa') { irPara(p.data.seg + .5, Math.min(st.b - st.a, 10)); selecionar(p.data.seg, null); }
+  else if (p.seriesId === 'tinta') selecionar(p.data.seg, null);
+  else if (p.seriesId === 'falhas') { const f = D.falhas[p.data.f]; irPara(f.km, Math.min(st.b - st.a, 10)); selecionar(f.seg, null); }
+  else if (p.data && p.data.i != null) selecionar(D.pontos[p.data.i].seg, p.data.i);
+});
+
+// ---- Lista e cartão
+function desenharLista() {
+  const itens = D.trechos.filter((t) => t.ordem).sort((u, v) => u.ordem - v.ordem);
+  $('lista').innerHTML = itens.length ? itens.map((t) =>
+    `<button type="button" class="item${st.seg === t.seg ? ' sel' : ''}" data-seg="${t.seg}">` +
+    `<span class="pos">${t.ordem}</span><span class="pill" style="background:${COR[t.nivel]};color:${TXTCOR[t.nivel]}">${TXT[t.nivel]}</span>` +
+    `<span class="tx"><b>${esc(kmTitulo(t.seg))}</b><span>${esc(t.local)}</span></span></button>`).join('')
+    : '<p>Nenhum trecho deste recorte está nas faixas de chance de falha.</p>';
+}
+
+function cartaoFalha(f, i) {
+  const como = [f.texto, f.restricao && 'Restrição: ' + f.restricao.toLowerCase(),
+    f.local_fratura && 'Local da fratura: ' + f.local_fratura + (f.lado ? ` (${f.lado})` : ''),
+    f.thp ? `Trem parado: ${virg(f.thp, 1)} trem·h` : ''].filter(Boolean).map(esc).join('<br>');
+  const porque = f.analise
+    ? [f.causa_6m && 'Causa: ' + f.causa_6m, f.causa_raiz && 'Causa raiz: ' + f.causa_raiz, f.porques && 'Por quês: ' + f.porques,
+       `Análise de ${f.analise}`].filter(Boolean).map(esc).join('<br>')
+    : '<span class="pend">Análise pendente</span>';
+  return `<details class="falha"${i === 0 ? ' open' : ''}><summary>${esc(f.data)} · ${esc(f.defeito)}${f.fratura ? ' <em class="frat">Fratura</em>' : ''} <span>${esc(f.ativo)} · KM ${virg(f.km, 1)}</span></summary>` +
+    `<dl><dt>O que falhou</dt><dd>${esc(f.defeito)} · ${esc(f.ativo)}</dd><dt>Como falhou</dt><dd>${como || 'Sem descrição'}</dd>` +
+    `<dt>Por que falhou</dt><dd>${porque}</dd></dl></details>`;
+}
+
+function desenharCartao() {
+  const c = $('cartao');
+  const t = trechoDe.get(st.seg);
+  if (!t) {
+    c.innerHTML = '<h2>Escolha um trecho</h2><p style="margin:0;font-size:15px;color:#5B6577">Clique num quilômetro colorido ou num item da lista para ver por que ele pede atenção, o que aconteceu ali' + (D.sem_ativos ? ' e o que fazer' : ', o que fazer e por qual ativo começar') + '.</p>';
+    desenharTecnico(null);
+    return;
+  }
+  const todos = D.pontos.map((p, i) => ({...p, i})).filter((p) => p.seg === t.seg).sort((u, v) => u.ordem - v.ordem);
+  const lista = st.ativo != null ? todos.filter((p) => p.i === st.ativo) : todos;
+  const falhas = D.falhas.filter((f) => f.seg === t.seg);
+  const linhas = lista.map((p) => {
+    const um = p.ordem === 1;
+    return `<div class="ativo${um ? ' um' : ''}"><span class="ord">${p.ordem}º</span>` +
+      `<span class="tx"><b>${esc(p.nome)} <span>· KM ${virg(p.km, 1)}${p.generico ? ' · sem ativo específico' : ''}</span></b>` +
+      (p.ultimo ? `<small>Último defeito: ${esc(p.ultimo)}</small>` : '') + '</span>' +
+      `<span class="def">${plural(p.notas, 'defeito aberto', 'defeitos abertos')}</span>` +
+      `<span class="fal${p.falhas ? ' sim' : ''}">${p.falhas ? plural(p.falhas, 'falha antes', 'falhas antes') : 'sem falha'}</span>` +
+      (um ? '<span class="selo">Comece por aqui</span>' : '') + '</div>';
+  }).join('');
+  c.innerHTML = `<div class="cab">${pill(t.nivel)}<h2>${esc(kmTitulo(t.seg))}</h2><span class="lc">${esc(t.local)}</span></div>` +
+    `<div class="duas"><div class="bloco"><small>Por quê</small><span>${esc(t.porque || 'Sem sinal forte do modelo neste km.')}</span></div>` +
+    `<div class="bloco acao"><small>O que fazer</small><span>${esc(t.acao)}</span></div></div>` +
+    '<h3>O que aconteceu aqui</h3>' +
+    (falhas.length
+      ? `<div class="resumo${t.repetido ? ' repete' : ''}">${t.repetido ? 'Falha repetida: ' : ''}${esc(t.modo)}</div>` + falhas.map(cartaoFalha).join('')
+      : `<div class="resumo">Sem falha neste km no último ano. O alerta vem de: ${esc(t.porque || 'sinais do modelo')}.</div>`) +
+    (D.sem_ativos ? '' : '<div class="linha"><h3>Ativos deste km — por onde começar</h3>' +
+    (st.ativo != null ? '<button type="button" class="limpar" id="limpar">Ver o km inteiro</button>' : '') + '</div>' +
+    (linhas || '<p style="margin:0;font-size:14px;color:#5B6577">Nenhum ativo com defeito aberto neste km.</p>') +
+    '<p class="ajuda" style="margin:0">O modelo prevê o quilômetro. Dentro dele, a ordem dos ativos segue os defeitos abertos e as falhas anteriores e indica por onde começar a inspeção.</p>');
+  desenharTecnico(t);
+}
+
+function desenharTecnico(t) {
+  const linhas = [
+    'Unidade do modelo: trecho de 1 km por mês. Alvo: falha oficial de via nos 90 dias seguintes.',
+    'Faixas: Alta = Top 5% da malha; Média = Top 5–10%; Atenção = Top 10–20%.',
+    'Variáveis: histórico de falhas, defeitos registrados na inspeção (por tipo e prioridade), notas em aberto e vizinhança. O tipo e a causa das falhas aparecem nesta tela, mas ainda não entram no modelo.',
+    `Mês de referência: ${D.mes}. Versão do modelo: ${D.versao}.`,
+  ];
+  if (t) linhas.push(`${kmTitulo(t.seg)}: posição ${t.posicao}º na malha (Top ${virg(t.percentil, 1)}%) · índice de risco ${virg(t.indice, 2)} (ordena os trechos, não é probabilidade) · ${t.pos_score}º pelo score atual.`);
+  $('tecnico').innerHTML = linhas.map((x) => `<span>${esc(x)}</span>`).join('');
+}
+
+$('lista').addEventListener('click', (e) => {
+  const b = e.target.closest('.item');
+  if (!b) return;
+  const seg = Number(b.dataset.seg);
+  irPara(seg + .5, 3);
+  selecionar(seg, null);
+});
+$('cartao').addEventListener('click', (e) => {
+  if (e.target.id === 'limpar') { st.ativo = null; desenharCartao(); }
+});
+const centro = () => (st.a + st.b) / 2, span = () => st.b - st.a;
+$('mais').onclick = () => irPara(centro(), span() * .6);
+$('menos').onclick = () => irPara(centro(), span() / .6);
+$('esq').onclick = () => irPara(centro() - span() * .4, span());
+$('dir').onclick = () => irPara(centro() + span() * .4, span());
+
+$('sub').textContent = `${D.nome} · KM ${D.km0} a ${D.km1} · referência: ${D.mes}`;
+const primeiro = D.trechos.find((t) => t.ordem === 1);
+if (primeiro) irPara(primeiro.seg + .5, SPAN_INICIO);
+janelaTexto(); desenharLista(); desenharCartao();
+
+new ResizeObserver(() => chart.resize()).observe($('grafico'));
+</script>
+</body>
+</html>
