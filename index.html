@@ -132,6 +132,11 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.25; }
 .limit { font-size: 17px; color: var(--muted); line-height: 1.5; }
 .limit b { color: var(--risk); font-weight: 600; }
 .method { display: flex; gap: 10px; flex-wrap: wrap; }
+.mgroups { display: flex; flex-direction: column; gap: 10px; }
+.mrow { display: flex; align-items: center; gap: 10px; }
+.mrow .chip { font-size: 15px; }
+.mlab { width: 250px; font-size: 18px; font-weight: 600; color: var(--text); line-height: 1.15; }
+.mlab small { font-size: 13px; font-weight: 400; color: var(--muted); }
 .method .chip.on { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
 .gap { border: 1px dashed var(--gold); border-radius: 10px; padding: 16px 22px; font-size: 19px; line-height: 1.45; }
 .gap b { color: var(--gold); font-family: var(--mono); font-size: 13px; letter-spacing: .14em; margin-right: 10px; }
@@ -336,8 +341,9 @@ input[type=range] { accent-color: var(--gold); width: 420px; }
     <output id="tlOut" class="mono" style="color:var(--text);white-space:nowrap"></output>
     
   </div>
-  <div class="method in" style="--d:3">
-    <span class="chip">Critério atual (aproximado)</span><span class="chip">Contagem de anomalias</span><span class="chip">Regras de histórico H1–H4</span><span class="chip">Regressão logística</span><span class="chip">Random Forest</span><span class="chip">XGBoost</span><span class="chip" style="border-color:var(--gold);color:var(--gold)">Bootstrap por trecho · 2.000 réplicas</span>
+  <div class="mgroups in" style="--d:3">
+    <div class="mrow"><span class="mlab">Regras sem IA<br><small>fórmulas fixas · referência</small></span><span class="chip">Critério atual (aproximado)</span><span class="chip">Contagem de anomalias</span><span class="chip">Regras de histórico H1–H4</span></div>
+    <div class="mrow"><span class="mlab" style="color:var(--gold)">Aprendizado de máquina<br><small>aprendem com os dados</small></span><span class="chip">Regressão logística</span><span class="chip">Random Forest</span><span class="chip">XGBoost</span><span class="chip" style="border-color:var(--gold);color:var(--gold)">Bootstrap por trecho · 2.000 réplicas</span></div>
   </div>
 </section>
 
